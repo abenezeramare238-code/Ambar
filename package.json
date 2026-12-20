@@ -1,0 +1,36 @@
+{
+  "name": "habesha-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "serve": "npx serve out",
+    "lint": "next lint",
+    "studio": "sanity dev",
+    "studio:deploy": "sanity deploy",
+    "check:sanity": "node scripts/check-sanity.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@sanity/client": "^6.24.1",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "undici": "^6.21.0"
+  },
+  "devDependencies": {
+    "@sanity/vision": "^3.68.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.1.0",
+    "postcss": "^8.4.49",
+    "sanity": "^3.68.0",
+    "styled-components": "^6.1.15",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-natural-light font-sans text-espresso antialiased; }
+  :focus-visible { outline: 2px solid #D93D31; outline-offset: 2px; }
+  ::selection { background: #F4A582; color: #1F1614; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+body { overflow-x: clip; }
