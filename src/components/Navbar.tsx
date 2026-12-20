@@ -101,7 +101,7 @@ export default function Navbar({ storeName, tagline, logoUrl, announcement, hasS
           <ul className="grid grid-cols-4 gap-2">
             {mobile.map((it) => (
               <li key={it.href}>
-                <Link href={it.href} aria-current={it.active ? 'page' : undefined} className={`block rounded-full px-2 py-1.5 text-center font-sans text-sm ${it.active ? 'bg-ruby text-ivory' : 'bg-ivory text-espresso ring-1 ring-natural'}`}>
+                <Link href={it.href} aria-current={it.active ? 'page' : undefined} className={`block rounded-lg px-2 py-1.5 text-center font-sans text-sm ${it.active ? 'bg-ruby text-ivory' : 'bg-ivory text-espresso ring-1 ring-natural'}`}>
                   {it.title}
                 </Link>
               </li>
