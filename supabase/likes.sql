@@ -1,31 +1,28 @@
--- Run this once in Supabase: Dashboard -> SQL Editor -> New query -> paste -> Run.
-create table if not exists public.likes (
-  slug  text primary key check (length(slug) < 120),
-  count integer not null default 0 check (count >= 0)
-);
+const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-alter table public.likes enable row level security;
+export const likesShared = Boolean(URL && KEY);
 
-drop policy if exists "anyone can read likes" on public.likes;
-create policy "anyone can read likes" on public.likes for select using (true);
+const headers = (): Record<string, string> => {
+  const h: Record<string, string> = { apikey: KEY as string, 'Content-Type': 'application/json' };
+  if ((KEY as string).startsWith('eyJ')) h.Authorization = `Bearer ${KEY}`;
+  return h;
+};
 
--- The only way the website can change a count: +1 or -1 on one product.
-create or replace function public.like_product(p_slug text, p_delta integer)
-returns integer
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare new_count integer;
-begin
-  if p_delta not in (-1, 1) or length(p_slug) >= 120 then
-    raise exception 'invalid like';
-  end if;
-  insert into public.likes (slug, count) values (p_slug, greatest(p_delta, 0))
-  on conflict (slug) do update set count = greatest(public.likes.count + p_delta, 0)
-  returning count into new_count;
-  return new_count;
-end;
-$$;
+export async function fetchCounts(): Promise<Record<string, number>> {
+  const r = await fetch(`${URL}/rest/v1/likes?select=slug,count`, { headers: headers() });
+  if (!r.ok) throw new Error(`likes ${r.status}`);
+  const rows = (await r.json()) as { slug: string; count: number }[];
+  return Object.fromEntries(rows.map((x) => [x.slug, x.count]));
+}
 
-grant execute on function public.like_product(text, integer) to anon;
+/** delta is +1 (like) or -1 (unlike). Returns the new total. */
+export async function sendLike(slug: string, delta: 1 | -1): Promise<number> {
+  const r = await fetch(`${URL}/rest/v1/rpc/like_product`, {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify({ p_slug: slug, p_delta: delta }),
+  });
+  if (!r.ok) throw new Error(`like ${r.status}`);
+  return (await r.json()) as number;
+}

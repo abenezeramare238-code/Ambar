@@ -73,29 +73,48 @@ export default function VariantOrderBox({ product, settings, siteUrl }: Props) {
   }
 
   async function sendWithPhoto() {
-    await copyText(message);
+    void copyText(message); // do not wait: waiting can make the browser block the share
     const r = await shareWithPhotos({ text: message, title: product.title, imageUrls: photo ? [photo] : [] });
-    if (r === 'shared') setToast('Photo sent. If the text is missing, paste it: it is already copied.');
-    else if (r === 'failed') setToast('Could not attach the photo. Use a button: the photo link is in the message.');
+    if (r.status === 'shared') setToast(r.reason === 'link-only' ? 'Shared the order with the photo link.' : 'Shared. If the text is missing, paste it: it is already copied.');
+    else if (r.status === 'failed') setToast(`Could not attach the photo (${r.reason}). Use a button: the photo link is in the message.`);
   }
 
   const renderButtons = (compact = false) => {
     const base = `flex items-center justify-center gap-2 rounded-sm font-sans font-semibold transition-colors ${compact ? 'px-3 py-3 text-sm' : 'px-4 py-3.5 text-base'} aria-disabled:pointer-events-none aria-disabled:opacity-40`;
     const label = (t: string, keepOnWide = false) => (compact ? <span className={keepOnWide ? 'hidden min-[400px]:inline' : 'sr-only'}>{t}</span> : t);
     return (
-      <div className={compact ? 'flex min-w-0 flex-1 gap-2' : 'grid gap-2.5 sm:grid-cols-3'}>
+      <div className={compact ? 'flex min-w-0 flex-1 gap-2 ' : 'grid gap-2.5 sm:grid-cols-3' }>
         {waHref ? (
-          <a href={waHref} target="_blank" rel="noopener noreferrer" aria-disabled={unavailable} className={`${base} ${compact ? 'flex-[1.4]' : ''} bg-ruby text-ivory hover:bg-ruby-hover`}>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled={unavailable}
+            className={`${base} ${compact ? 'flex-[1.4]' : ''} bg-[#25D366] rounded-xl text-white hover:bg-[#1EBE5A]`}
+          >
             <Icon name="whatsapp" className="h-5 w-5" />{label('WhatsApp', true)}
           </a>
         ) : null}
+
         {tgHref ? (
-          <a href={tgHref} target="_blank" rel="noopener noreferrer" aria-disabled={unavailable} className={`${base} flex-1 border border-ruby bg-ivory text-ruby hover:bg-sunny-soft`}>
+          <a
+            href={tgHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled={unavailable}
+            className={`${base} flex-1 bg-[#229ED9] rounded-xl text-white hover:bg-[#1B8BBF]`}
+          >
             <Icon name="telegram" className="h-5 w-5" />{label('Telegram')}
           </a>
         ) : null}
+
         {settings.instagramUsername ? (
-          <button type="button" onClick={orderViaInstagram} disabled={unavailable} className={`${base} flex-1 bg-sunny text-espresso hover:brightness-95 disabled:opacity-40`}>
+          <button
+            type="button"
+            onClick={orderViaInstagram}
+            disabled={unavailable}
+            className={`${base} flex-1 rounded-xl bg-[linear-gradient(45deg,#f09433_0%,#e6683c_25%,#dc2743_50%,#cc2366_75%,#bc1888_100%)] text-white hover:brightness-110 disabled:opacity-40`}
+          >
             <Icon name="instagram" className="h-5 w-5" />{label('Instagram')}
           </button>
         ) : null}
@@ -104,7 +123,7 @@ export default function VariantOrderBox({ product, settings, siteUrl }: Props) {
   };
 
   return (
-    <div className="min-w-0 space-y-6">
+    <div className="min-w-0 space-y-6 bg-[#FEE5C0]">
       {product.colors.length > 0 ? (
         <fieldset>
           <legend className="font-sans text-sm font-medium">
@@ -157,12 +176,12 @@ export default function VariantOrderBox({ product, settings, siteUrl }: Props) {
         type="button"
         disabled={unavailable}
         onClick={() => add(product, { color: color?.name, option })}
-        className="flex w-full items-center justify-center gap-2 rounded-sm border-2 border-ruby bg-ivory py-3.5 font-sans text-base font-semibold text-ruby transition-colors hover:bg-ruby hover:text-ivory disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ruby bg-ivory py-3.5 font-sans text-base font-semibold text-ruby transition-colors hover:bg-ruby hover:text-ivory disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Icon name="cart" className="h-5 w-5" />Add to Cart
       </button>
 
-      <section aria-labelledby="order-box" className="rounded-sm border border-natural bg-sunny-soft/60 p-4">
+      <section aria-labelledby="order-box" className="rounded-sm border border-natural bg-[#FEE5C0]/30 backdrop-blur p-4">
         <h2 id="order-box" className="font-display text-xl font-bold">Order this item now</h2>
         <pre className="mt-3 max-w-full whitespace-pre-wrap rounded-sm bg-ivory p-3 font-sans text-xs leading-relaxed text-espresso/90 [overflow-wrap:anywhere] sm:text-sm">{message}</pre>
         <div className="mt-4 hidden md:block">{renderButtons()}</div>
@@ -179,11 +198,11 @@ export default function VariantOrderBox({ product, settings, siteUrl }: Props) {
       </section>
 
       {/* sticky mobile action bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-natural bg-ivory/95 px-3 py-2 backdrop-blur md:hidden" style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}>
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-natural bg-[#FEE5C0]/30 px-3 py-2 backdrop-blur md:hidden" style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}>
         <div className="shrink-0 pr-1 font-sans">
           <p className="text-sm font-semibold text-ruby">{formatPrice(product.price, product.currency)}</p>
         </div>
-        <button type="button" disabled={unavailable} onClick={() => add(product, { color: color?.name, option })} aria-label="Add to cart" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border-2 border-ruby text-ruby disabled:opacity-40">
+        <button type="button" disabled={unavailable} onClick={() => add(product, { color: color?.name, option })} aria-label="Add to cart" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-ruby text-ruby disabled:opacity-40">
           <Icon name="cart" className="h-5 w-5" />
         </button>
         {renderButtons(true)}

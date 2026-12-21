@@ -60,10 +60,10 @@ export default function CartDrawer({ settings }: Props) {
   }
 
   async function sendWithPhotos() {
-    await copyText(message);
+    void copyText(message); // do not wait: waiting can make the browser block the share
     const r = await shareWithPhotos({ text: message, title: `${settings.storeName} order`, imageUrls: photos });
-    if (r === 'shared') notify('Photos sent. If the text is missing, paste it: it is already copied.');
-    else if (r === 'failed') notify('Could not attach photos. Use a button above: the photo links are in the message.');
+    if (r.status === 'shared') notify(r.reason === 'link-only' ? 'Shared the order with the photo links.' : 'Shared. If the text is missing, paste it: it is already copied.');
+    else if (r.status === 'failed') notify(`Could not attach the photos (${r.reason}). Use a button above: the photo links are in the message.`);
   }
 
   const btn = 'flex items-center justify-center gap-2 rounded-md px-4 py-3 font-sans text-sm font-semibold transition-colors';

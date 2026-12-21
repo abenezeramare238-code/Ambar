@@ -7,7 +7,7 @@ import PromoBanner from '@/components/PromoBanner';
 import TrustCard, { PerkStrip } from '@/components/TrustStrip';
 import { Icon } from '@/components/icons';
 import { getCategoriesWithImages, getFeaturedProducts, getNewArrivals, getProducts, getSettings } from '@/lib/catalog';
-import { discountPercent } from '@/lib/format';
+import { discountPercent, sized } from '@/lib/format';
 import type { HeroSlide } from '@/types';
 
 const defaultSlides: HeroSlide[] = [
@@ -58,9 +58,9 @@ export default async function HomePage() {
         <ul className="mt-5 grid grid-cols-2 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
           {tiles.map((c, idx) => (
             <li key={c.slug}>
-              <Link href={`/category/${c.slug}`} className={`group flex items-center gap-3 rounded-xl p-3 transition-shadow hover:shadow-md ${tints[idx % tints.length]}`}>
+              <Link href={`/shop?category=${c.slug}`} className={`group flex items-center gap-3 rounded-xl p-3 transition-shadow hover:shadow-md ${tints[idx % tints.length]}`}>
                 <span className="relative block h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-ivory/60 shadow-sm">
-                  {c.imageUrl ? <Image src={c.imageUrl} alt="" fill unoptimized sizes="64px" className="object-cover" /> : null}
+                  {c.imageUrl ? <Image src={sized(c.imageUrl, 200)} alt="" fill unoptimized sizes="64px" className="object-cover" /> : null}
                 </span>
                 <span className="min-w-0 flex-1 font-sans">
                   <span className="block text-sm font-semibold leading-snug">{c.title}</span>
