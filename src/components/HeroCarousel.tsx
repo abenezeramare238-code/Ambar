@@ -10,7 +10,7 @@ import { socialProof, ui } from '@/data/siteContent';
 const avatars = ['bg-tint-rose', 'bg-sunny', 'bg-tint-sage'];
 
 // Put your mobile background image in the /public folder with this name
-const MOBILE_BG = '/hero_mobile.jpg';
+const MOBILE_BG = '/mobile_hero.jpg';
 
 
 export default function HeroCarousel({ slides, storeName }: { slides: HeroSlide[]; storeName: string }) {
