@@ -95,7 +95,7 @@ export default function VariantOrderBox({ product, settings, siteUrl }: Props) {
             <Icon name="whatsapp" className="h-5 w-5" />{label('WhatsApp', true)}
           </a>
         ) : null}
-
+       
         {tgHref ? (
           <a
             href={tgHref}

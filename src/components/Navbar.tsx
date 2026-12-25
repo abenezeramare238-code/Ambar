@@ -80,7 +80,7 @@ export default function Navbar({ storeName, tagline, logoUrl, announcement, hasS
               <Icon name="search" />
             </button>
             {ui.showPlaceholders ? (
-              <Link href="/help#contact" aria-label="Contact us" className={`${iconBtn} hidden sm:flex`}><Icon name="user" /></Link>
+              <Link href="/help#contact" aria-label="Contact us" className={`${iconBtn} hidden sm:flex`}><Icon name="infoIcon" /></Link>
             ) : null}
             <button type="button" onClick={open} aria-label={`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`} className={iconBtn}>
               <Icon name="cart" />

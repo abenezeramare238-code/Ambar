@@ -1,13 +1,13 @@
 import {
   ArrowRight, ChatCircleText, Crown, Flower, Gift, Headset, Heart, ImageSquare, InstagramLogo, MagnifyingGlass,
-  Medal, Minus, Plus, Ruler, ShieldCheck, ShoppingCart, SquaresFour, Star, Tag, TelegramLogo, Trash, Truck, User,
+  Medal, Minus, Plus, Ruler, ShieldCheck, ShoppingCart, SquaresFour, Star, Tag, TelegramLogo, Trash, Truck, User,InfoIcon,
   WhatsappLogo, X,
 } from '@phosphor-icons/react/dist/ssr';
 
 type P = { className?: string; weight?: 'regular' | 'fill' | 'bold'; 'aria-hidden'?: boolean };
 const map: Record<string, React.ComponentType<P>> = {
   shield: ShieldCheck, truck: Truck, ruler: Ruler, award: Medal, gift: Gift, tag: Tag, headset: Headset, crown: Crown,
-  heart: Heart, cart: ShoppingCart, user: User, search: MagnifyingGlass, arrow: ArrowRight, flower: Flower, star: Star,
+  heart: Heart, cart: ShoppingCart, infoIcon: InfoIcon, search: MagnifyingGlass, arrow: ArrowRight, flower: Flower, star: Star,
   close: X, trash: Trash, minus: Minus, plus: Plus, whatsapp: WhatsappLogo, telegram: TelegramLogo, instagram: InstagramLogo,
   photo: ImageSquare, chat: ChatCircleText, grid: SquaresFour,
 };

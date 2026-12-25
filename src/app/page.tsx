@@ -11,8 +11,7 @@ import { discountPercent, sized } from '@/lib/format';
 import type { HeroSlide } from '@/types';
 
 const defaultSlides: HeroSlide[] = [
-  { eyebrow: 'New Collection', headline: 'Timeless Looks.', accentLine: 'Everyday You.', subtitle: 'Handwoven styles, premium quality and unmatched comfort.', ctaLabel: 'Shop Now', ctaHref: '/shop', secondaryCtaLabel: 'Explore Collections', secondaryCtaHref: '#categories', backgroundUrl: '/hero-bg.png' },
-  { eyebrow: 'Just added', headline: 'Fresh from', accentLine: 'the Loom.', subtitle: 'New Habesha Kemis, Netela suits and jewelry.', ctaLabel: 'See New Arrivals', ctaHref: '/new-arrivals', secondaryCtaLabel: 'Shop All', secondaryCtaHref: '/shop' },
+  { eyebrow: 'New Collection', headline: 'Timeless Looks.', accentLine: 'Everyday You.', subtitle: 'Handwoven styles, premium quality and unmatched comfort.', ctaLabel: 'Shop Now', ctaHref: '/shop', secondaryCtaLabel: 'Explore Collections', secondaryCtaHref: '#categories', backgroundUrl: '/hero-bg.png' }
 ];
 
 const tints = ['bg-tint-peach', 'bg-tint-rose', 'bg-tint-sage', 'bg-tint-blush', 'bg-tint-lilac'];
